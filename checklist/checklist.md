@@ -117,7 +117,7 @@ satoshi@node:~$ sudo systemctl status electrs
 รอให้ electrs ทำฐานข้อมูลเสร็จ ให้ทดสอบเชื่อมเข้ากับ sparrow wallet ว่าใช้ได้ไหม
 
 หากทำการเชื่อมสำเร็จจะขึ้นแบบนี้ใน sparrow wallet
-----
+```
 Connected to electrs/0.10.10 on protocol version 1.4
 Batched RPC enabled.
 Server Banner: Welcome to electrs 0.10.10 (Electrum Rust Server)!
