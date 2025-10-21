@@ -1,4 +1,4 @@
-# Bitcoin node for Raspberry Pi
+# Bitcoin node for x86 (PC or minipc)
 
 ## อัปเดตระบบและติดตั้งเครื่องมือพื้นฐาน
 
@@ -78,8 +78,9 @@ HiddenServiceDir /var/lib/tor/bitcoin/bitcoinrpc
 HiddenServiceVersion 3
 HiddenServicePort 8332 127.0.0.1:8332
 HiddenServiceEnableIntroDoSDefense 1
-HiddenServicePoWDefensesEnabled 1
 ```
+> เลื่อนลงมาล่างสุดและวาง เมื่อแก้ไข้เสร็จให้กด ctrl x และกด y จากนั้น enter ได้เลย
+
 สร้าง Directory สำหรับ Hidden Service
 ```bash
 sudo mkdir -p /var/lib/tor/bitcoin/bitcoinrpc
@@ -87,6 +88,8 @@ sudo mkdir -p /var/lib/tor/bitcoin/bitcoinrpc
 เปลี่ยน Ownership และ Permissions ของ Directory
 ```bash
 sudo chown -R debian-tor:debian-tor /var/lib/tor/bitcoin/bitcoinrpc
+```
+```bash
 sudo chmod 700 /var/lib/tor/bitcoin/bitcoinrpc
 ```
 เพิ่ม User ให้กับ Group debian-tor
@@ -105,7 +108,7 @@ sudo systemctl restart tor
 
 ดาวน์โหลด Bitcoin core ลงเครื่อง
 ```bash
-wget https://bitcoincore.org/bin/bitcoin-core-29.0/bitcoin-29.0-aarch64-linux-gnu.tar.gz
+wget https://bitcoincore.org/bin/bitcoin-core-29.0/bitcoin-29.0-x86_64-linux-gnu.tar.gz
 ```
 
 > [github](https://github.com/bitcoin/bitcoin/releases/tag/v29.0)
@@ -156,7 +159,7 @@ bitcoin-29.0-aarch64-linux-gnu.tar.gz: OK
 
 แตกไฟล์ Bitcoin core
 ```bash
-tar -xzvf bitcoin-29.0-aarch64-linux-gnu.tar.gz
+tar -xzvf bitcoin-29.0-x86_64-linux-gnu.tar.gz
 ```
 ติดตั้ง Bitcoin core
 ```bash
@@ -194,7 +197,7 @@ bitcoin-cli stop
 ## ลบไฟล์ติดตั้งที่ไม่ใช้แล้ว
 
 ```bash
-sudo rm -r bitcoin-29.0 bitcoin-29.0-aarch64-linux-gnu.tar.gz SHA256SUMS SHA256SUMS.asc
+sudo rm -r bitcoin-29.0 bitcoin-29.0-x86_64-linux-gnu.tar.gz SHA256SUMS SHA256SUMS.asc
 ```
 
 ## ตั้งค่า bitcoin.conf
@@ -237,7 +240,9 @@ server=1
 onlynet=ipv4
 rpcallowip=127.0.0.1
 ```
+> เมื่อแก้ไข้เสร็จให้กด ctrl x และกด y จากนั้น enter ได้เลย
 
+> [!NOTE]
 > คุณสามรถตั้งค่า bitcoin.conf ด้วยตัวเองได้ไปที่
 > https://jlopp.github.io/bitcoin-core-config-generator
 
@@ -316,10 +321,12 @@ MemoryDenyWriteExecute=true
 [Install]
 WantedBy=multi-user.target
 ```
-> [!NOTE]
-> แหล่งอ้างอิง https://raw.githubusercontent.com/bitcoin/bitcoin/663f6cd9ddadeec30b27ec12f0f5ed49f3146cc9/contrib/init/bitcoind.service
+> เมื่อแก้ไข้เสร็จให้กด ctrl x และกด y จากนั้น enter ได้เลย
 
 > อย่าลืมเปลี่ยน USERNAME ให้ตรงกับ user ของคุณ
+
+> [!NOTE]
+> แหล่งอ้างอิง https://raw.githubusercontent.com/bitcoin/bitcoin/663f6cd9ddadeec30b27ec12f0f5ed49f3146cc9/contrib/init/bitcoind.service
 
 เปิดใช้งาน Bitcoind
 ```bash
@@ -391,8 +398,8 @@ bitcoin-cli getblockchaininfo
 ```bash
 bitcoin-cli -rpcclienttimeout=0 loadtxoutset /path/to/utxo-snapshot-height-840000.dat
 ```
-
-> Download a UTXO Snapshot file https://blog.lopp.net/bitcoin-node-sync-with-utxo-snapbashots/
+> [!NOTE]
+> Download a UTXO Snapshot file https://lopp.net/download/utxo-snapshot-height-840000.dat
 
 
 ## หากต้องการ Upgrade VERSION
@@ -404,12 +411,12 @@ bitcoin-cli -rpcclienttimeout=0 loadtxoutset /path/to/utxo-snapshot-height-84000
 
 ดาวน์โหลด Bitcoin core เวอร์ชั่นใหม่
 ```bash
-wget https://bitcoincore.org/bin/bitcoin-core-$VERSION/bitcoin-$VERSION-aarch64-linux-gnu.tar.gz
+wget https://bitcoincore.org/bin/bitcoin-core-$VERSION/bitcoin-$VERSION-x86_64-linux-gnu.tar.gz
 ```
 ตรวจสอบลายเซ็นของผู้พัฒนาตามขั้นตอนข้างต้น
 แตกไฟล์ Bitcoin core 
 ```bash
-tar -xzvf bitcoin-$VERSION-aarch64-linux-gnu.tar.gz
+tar -xzvf bitcoin-$VERSION-x86_64-linux-gnu.tar.gz
 ```
 ติดตั้ง Bitcoin core
 ```bash
